@@ -5,6 +5,8 @@ import { readFileSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { nickname } from "./names.js";
 const remote = process.env.DATABASE_URL;
+if (process.env.NODE_ENV === "production" && !remote)
+  throw new Error("DATABASE_URL is required in production");
 const sql = remote ? neon(remote, { fullResults: true }) : null;
 const db = remote
   ? { query: (q, args = []) => sql.query(q, args) }
@@ -31,6 +33,9 @@ await db.query(
 );
 await db.query(readFileSync("play.sql", "utf8"));
 const app = express();
+app.disable("x-powered-by");
+app.get("/healthz", (req, res) => res.sendStatus(200));
+if (process.env.RENDER === "true") app.set("trust proxy", 1);
 if (process.env.TRUST_PROXY) app.set("trust proxy", process.env.TRUST_PROXY);
 app.use(express.static("public"), express.json({ limit: "1kb" }));
 app.all("/game", async (req, res) => {
@@ -50,8 +55,7 @@ app.all("/game", async (req, res) => {
     return res.sendStatus(400);
   if (!post && req.method !== "GET") return res.sendStatus(405);
   const ip = req.ip.replace(/^::ffff:/, "");
-  let result;
-  do {
+  for (let attempt = 0; attempt < 5; attempt++) {
     const response = await db.query("SELECT play($1,$2,$3,$4,$5) AS game", [
       ip,
       nickname(),
@@ -59,9 +63,9 @@ app.all("/game", async (req, res) => {
       post ? value : null,
       draw(),
     ]);
-    result = response.rows[0].game;
-  } while (!result);
-  res.json(result);
+    if (response.rows[0].game) return res.json(response.rows[0].game);
+  }
+  res.sendStatus(503);
 });
 app.use((err, req, res, next) => {
   console.error(err.code || err.name);

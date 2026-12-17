@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: chute-certo
+    runtime: node
+    plan: free
+    region: virginia
+    rootDir: chute-certo
+    buildCommand: npm ci --ignore-scripts
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "24.22.0"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        sync: false
