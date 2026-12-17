@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="pt-BR">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><title>Chute Certo</title
+  ><link rel="stylesheet" href="/style.css" />
+  <header>
+    <div class="brand">
+      <i><img src="hash.svg" alt="" /></i>Chute Certo
+    </div>
+    <button onclick="document.querySelector('dialog').showModal()">
+      <img src="circle-help.svg" alt="" />Como jogar
+    </button>
+  </header>
+  <main>
+    <aside>
+      <h2><img src="trophy.svg" alt="" />Ranking <small>TOP 10</small></h2>
+      <div id="board"></div>
+      <template id="empty"
+        ><div class="empty">
+          <svg
+            width="145"
+            height="103"
+            viewBox="0 0 145 103"
+            stroke="#201e19"
+            stroke-width="3"
+            stroke-linejoin="round"
+          >
+            <path fill="#d2c2ff" d="M12 95V55H53V95Z" />
+            <path fill="#ff9779" d="M92 95V66H133V95Z" />
+            <path fill="#ffda54" d="M51 95V37H94V95Z" />
+            <path d="M6 95H139M19 48l-8-5M31 43l-2-9M116 54l7-9M123 59l10-2" />
+            <path fill="#ffda54" d="M61 27l-5-17 11 6 6-12 6 12 11-6-5 17Z" />
+            <g
+              stroke="none"
+              fill="#201e19"
+              font-size="21"
+              font-weight="1000"
+              text-anchor="middle"
+            >
+              <text x="31" y="82">2</text>
+              <text x="72" y="73">1</text>
+              <text x="113" y="88">3</text>
+            </g>
+          </svg>
+          <strong>O pódio está livre!</strong>Faça o primeiro chute e<br />assuma
+          a liderança.
+        </div></template
+      >
+      <div class="player">
+        <i><img src="gamepad-2.svg" alt="" /></i>
+        <div>VOCÊ<span id="nick">…</span></div>
+      </div>
+    </aside>
+    <section>
+      <div class="round">RODADA <span id="roundNo">1</span></div>
+      <svg
+        class="box"
+        viewBox="0 0 280 164"
+        fill="none"
+        stroke="#211f1a"
+        stroke-width="4"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <ellipse
+          cx="141"
+          cy="151"
+          rx="60"
+          ry="6"
+          fill="#eee9dc"
+          stroke="none"
+        />
+        <g transform="rotate(-9 140 80)">
+          <path
+            fill="#211f1a"
+            d="M84 42L119 21H200V118L164 141H84Z"
+            transform="translate(2 3)"
+          />
+          <path fill="#fff09a" d="M84 42L119 21H200L164 42Z" />
+          <path fill="#ffa62a" d="M164 42L200 21V118L164 141Z" />
+          <rect x="81" y="41" width="86" height="100" rx="9" fill="#ffda44" />
+          <path d="M88 64V53Q88 48 94 48H119" stroke="#fff4b1" />
+          <path
+            d="M109 77C109 57 142 55 142 75C142 89 124 86 124 101"
+            stroke-width="17"
+          />
+          <path
+            d="M109 77C109 57 142 55 142 75C142 89 124 86 124 101"
+            stroke="#fff"
+            stroke-width="9"
+          />
+          <circle cx="124" cy="119" r="7" fill="white" />
+          <path d="M178 66v13m12-20v13" />
+          <path d="M177 94q7 8 14-9" />
+        </g>
+        <path d="M54 68l-19-9M61 54L50 37M223 111l19 8M218 123l9 13" />
+        <path
+          fill="#c6a9ff"
+          stroke-width="3"
+          d="M47 98q1 14 15 16-14 2-15 17-3-15-16-17 13-2 16-16Z"
+        />
+        <path
+          fill="#ffda44"
+          stroke-width="3"
+          d="M235 28q2 18 18 20-16 3-18 20-3-17-19-20 16-2 19-20Z"
+        />
+      </svg>
+      <h1>Número secreto</h1>
+      <p>Adivinhe o número entre <b>1</b> e <b>1.000.000</b></p>
+      <form>
+        <input
+          aria-label="Seu chute"
+          inputmode="numeric"
+          placeholder="Digite seu chute"
+          autocomplete="off"
+          required
+        /><button disabled>Chutar<img src="send.svg" alt="" /></button>
+      </form>
+      <div role="status" id="msg"></div>
+      <footer>
+        <div>
+          <img src="crosshair.svg" alt="" />Chutes<strong id="tries">0</strong>
+        </div>
+        <div>
+          <img src="star.svg" alt="" />Melhor pontuação<strong id="best"
+            >—</strong
+          >
+        </div>
+        <div>
+          <img src="history.svg" alt="" />Último chute<strong id="last"
+            >—</strong
+          >
+        </div>
+      </footer>
+    </section>
+  </main>
+  <dialog>
+    <h2>Como jogar</h2>
+    Escolha um inteiro de 1 a 1.000.000. Todos tentam descobrir o mesmo número.
+    Siga as dicas de maior ou menor até acertar e iniciar outra rodada.
+    <p>
+      O acerto vale 1.000 pontos. Cada 10.000 de distância ou fração tira 10
+      pontos. O ranking geral usa seu melhor chute de todas as rodadas. Em
+      empate, vence quem chegou primeiro.
+    </p>
+    <p>
+      Salvamos seu IP para manter o apelido e o histórico. Quem usa o mesmo IP
+      compartilha o jogador. Só o apelido e os pontos aparecem no ranking.
+    </p>
+    <button onclick="this.parentNode.close()">Entendi</button>
+  </dialog>
+  <script type="module" src="client.js"></script>
+</html>

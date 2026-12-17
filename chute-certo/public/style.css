@@ -1,0 +1,331 @@
+@font-face {
+  font-family: Nunito;
+  src: url(font.woff2);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  --ink: #211f1a;
+  --sun: #ffda46;
+  --line: 2.5px solid var(--ink);
+  font:
+    700 16px Nunito,
+    sans-serif;
+  color: var(--ink);
+  margin: auto;
+  width: min(1080px, 93%);
+  background:
+    radial-gradient(#dedacf 0.95px, transparent 1px) 0 0/19px 19px,
+    #faf8ef;
+}
+header,
+.brand,
+button,
+h2,
+.player,
+form,
+footer,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+header {
+  justify-content: space-between;
+  padding: 32px 0;
+}
+.brand {
+  font-size: 29px;
+  font-weight: 1000;
+  letter-spacing: -1.3px;
+}
+i,
+button,
+.round,
+section,
+aside,
+dialog,
+input {
+  border: var(--line);
+  border-radius: 13px;
+  background: white;
+  box-shadow: 3px 3px var(--ink);
+}
+i {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  background: var(--sun);
+  transform: rotate(-8deg);
+}
+img {
+  width: 22px;
+}
+i img {
+  width: 29px;
+}
+button {
+  color: inherit;
+  font: 900 15px Nunito;
+  cursor: pointer;
+  padding: 11px 17px;
+  gap: 8px;
+  justify-content: center;
+}
+button:hover {
+  background: #ffed9f;
+}
+button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+main {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  gap: 28px;
+  margin: clamp(20px, 7vh, 90px) auto 60px;
+}
+section,
+aside,
+dialog {
+  border-radius: 24px;
+  box-shadow: 5px 5px var(--ink);
+  overflow: hidden;
+}
+aside {
+  display: flex;
+  flex-direction: column;
+}
+h2 {
+  font-size: 24px;
+  letter-spacing: -0.7px;
+  font-weight: 1000;
+  margin: 0;
+  padding: 20px 22px;
+  background: var(--sun);
+  border-bottom: var(--line);
+}
+h2 img {
+  width: 28px;
+}
+small,
+.round,
+.player div {
+  font-weight: 1000;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+small,
+.round {
+  border: 2px solid;
+  border-radius: 20px;
+  padding: 4px 11px;
+  background: white;
+  margin-left: auto;
+}
+#board {
+  flex: 1;
+  display: grid;
+  align-content: center;
+}
+.empty {
+  text-align: center;
+  color: #69665f;
+  line-height: 1.45;
+  padding: 45px 0;
+}
+strong {
+  font-size: 20px;
+  color: var(--ink);
+  display: block;
+  font-weight: 1000;
+}
+.empty strong {
+  margin: 12px auto 4px;
+}
+.player {
+  border-top: var(--line);
+  background: #eee8ff;
+  padding: 19px;
+  gap: 15px;
+}
+.player i {
+  transform: none;
+  background: #c5abff;
+  flex: none;
+  box-shadow: 2px 2px;
+}
+.player span {
+  display: block;
+  font-size: 16px;
+  letter-spacing: -0.35px;
+}
+.row {
+  padding: 10px 13px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.row b {
+  margin-left: auto;
+  white-space: nowrap;
+}
+#board:has(.row) {
+  align-content: start;
+}
+section {
+  text-align: center;
+  padding: 30px 6% 34px;
+}
+.round {
+  display: inline-block;
+  background: #d3baff;
+  box-shadow: 2px 2px var(--ink);
+  padding: 5px 15px;
+}
+.box {
+  display: block;
+  width: min(280px, 80%);
+  margin: 14px auto 4px;
+}
+h1 {
+  font-size: clamp(36px, 4.6vw, 58px);
+  letter-spacing: -0.055em;
+  font-weight: 1000;
+  line-height: 1.1;
+  margin: 0;
+}
+p {
+  font-size: 18px;
+  color: #625f58;
+  margin: 10px 0 30px;
+}
+b {
+  color: var(--ink);
+  font-weight: 1000;
+}
+form {
+  max-width: 500px;
+  margin: auto;
+}
+input,
+form button {
+  height: 65px;
+  font: 900 21px Nunito;
+  min-width: 0;
+  padding: 0 22px;
+}
+input {
+  flex: 1;
+  box-shadow: inset 0 3px #eee;
+}
+input:focus {
+  outline: 3px solid #c5abff;
+}
+input::placeholder {
+  font-weight: 700;
+  color: #918f87;
+}
+form button,
+dialog button {
+  background: var(--sun);
+}
+#msg {
+  min-height: 50px;
+  padding: 12px 0;
+  font-weight: 900;
+}
+footer {
+  border-top: 2px dashed #dedbd4;
+  padding-top: 24px;
+  gap: 0;
+}
+footer div {
+  flex: 1;
+  font-size: 14px;
+  color: #68655f;
+}
+footer div + div {
+  border-left: 2px solid #eee;
+}
+footer img {
+  width: 18px;
+  vertical-align: middle;
+  margin-right: 6px;
+}
+footer strong {
+  font-size: 24px;
+  margin-top: 5px;
+}
+dialog {
+  max-width: min(440px, 93%);
+  color: inherit;
+  padding: 26px;
+  overflow: auto;
+}
+dialog h2 {
+  margin: -26px -26px 20px;
+}
+dialog p {
+  font-size: 16px;
+  margin: 16px 0;
+}
+dialog::backdrop {
+  background: #211f1a80;
+}
+@media (max-width: 850px) {
+  main {
+    grid-template-columns: 1fr;
+    margin: 12px auto 40px;
+  }
+  section {
+    grid-row: 1;
+    padding: 22px 4%;
+  }
+  body {
+    max-width: 630px;
+    width: 91%;
+  }
+  header {
+    padding: 22px 0;
+  }
+  .brand {
+    font-size: 21px;
+    gap: 8px;
+  }
+  i {
+    width: 34px;
+    height: 34px;
+  }
+  button {
+    padding: 8px;
+    font-size: 13px;
+  }
+  .box {
+    width: 215px;
+  }
+  p {
+    font-size: 15px;
+    margin-bottom: 20px;
+  }
+  input,
+  form button {
+    height: 55px;
+    font-size: 16px;
+    padding: 0 11px;
+  }
+  footer div {
+    font-size: 12px;
+  }
+  footer img {
+    display: block;
+    margin: 0 auto 4px;
+  }
+  footer strong {
+    font-size: 18px;
+  }
+  .empty {
+    padding: 25px 0;
+  }
+}
